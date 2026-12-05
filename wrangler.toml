@@ -1,0 +1,8 @@
+name = "rhema-entregas"
+compatibility_date = "2026-12-05"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rhema-entregas"
+database_id = "PREENCHER_APOS_CRIAR_O_D1"

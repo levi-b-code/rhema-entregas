@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a35">
+  <title>Rhema Entregas</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="/logo-rhema.png" alt="Rhema Palavra Viva" class="logo">
+  <div><strong>RHEMA ENTREGAS</strong><small>Distribuindo amor, levando cuidado.</small></div>
+  <span id="connection" class="pill">Conectando...</span>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>Entregas com organização e cuidado.</h1>
+    <p>Origem: R. Rosa Maestrelo, 10 · Hortolândia/SP</p></div>
+    <div class="stats">
+      <div><b id="total">0</b><span>Pedidos</span></div>
+      <div><b id="pending">0</b><span>Pendentes</span></div>
+      <div><b id="done">0</b><span>Entregues</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="admin">Administração</button>
+    <button class="tab" data-tab="driver">Motorista</button>
+  </nav>
+
+  <section id="admin" class="panel">
+    <div class="section-head"><div><p class="eyebrow">PAINEL DA IGREJA</p><h2>Cadastrar pedido</h2></div></div>
+    <form id="orderForm" class="form-grid">
+      <label>Nome do cliente<input name="name" required placeholder="Nome completo"></label>
+      <label>WhatsApp<input name="phone" required placeholder="(19) 99999-9999"></label>
+      <label class="wide">Endereço completo<input name="address" required placeholder="Rua, número, bairro, cidade"></label>
+      <label>Quantidade de marmitas<input name="meals" type="number" min="1" value="1" required></label>
+      <label>Motorista<select name="driverId" id="driverSelect"><option value="">Distribuir automaticamente</option></select></label>
+      <label class="wide">Observações<textarea name="notes" rows="2" placeholder="Referência, complemento ou instruções"></textarea></label>
+      <button class="primary wide" type="submit">＋ Cadastrar pedido</button>
+    </form>
+    <div class="section-head spaced"><div><p class="eyebrow">EQUIPE</p><h2>Motoristas</h2></div></div>
+    <form id="driverForm" class="inline-form">
+      <input name="name" required placeholder="Nome do motorista">
+      <input name="capacity" type="number" min="1" value="60" aria-label="Capacidade de marmitas">
+      <label class="check"><input name="global" type="checkbox" checked> Ajudar nas entregas gerais</label>
+      <button class="secondary" type="submit">Adicionar motorista</button>
+    </form>
+    <div id="drivers" class="driver-list"></div>
+    <div class="section-head spaced"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Todos os pedidos</h2></div><button id="refresh" class="ghost">Atualizar</button></div>
+    <div id="orders" class="orders"></div>
+  </section>
+
+  <section id="driver" class="panel hidden">
+    <p class="eyebrow">ÁREA DO MOTORISTA</p><h2>Minha rota</h2>
+    <label class="driver-picker">Selecione seu nome<select id="activeDriver"></select></label>
+    <div id="currentDelivery" class="current-card"><p>Cadastre motoristas e pedidos para visualizar a rota.</p></div>
+    <h3>Próximas entregas</h3><div id="routeList" class="orders"></div>
+  </section>
+  <footer>Rhema Palavra Viva · Sistema de apoio às entregas</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
